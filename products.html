@@ -36,7 +36,7 @@
     "url": "https://arvelixvision.com/products.html",
     "numberOfItems": 14,
     "itemListElement": [
-      { "@type": "Product", "position": 1, "name": "PR7000 4K Solar Trail Camera", "description": "64MP Photo, 4K Video, 7800mAh Battery + Solar Panel, WiFi App Control, IP66 Waterproof, 0.3s Trigger", "url": "https://arvelixvision.com/products.html#spec-pr7000", "image": "https://sc02.alicdn.com/kf/H6eae2e556d8c48cdb5cde5e57b67d0c5y.jpg_.webp", "brand": {"@type": "Brand", "name": "SINMOS"}, "manufacturer": {"@type": "Organization", "name": "SHENZHEN SINMOS TECHNOLOGY CO., LTD"} },
+      { "@type": "Product", "position": 1, "name": "PR7000 4K Solar Trail Camera", "description": "64MP Photo, 4K Video, 7800mAh Battery + Solar Panel, WiFi App Control, IP66 Waterproof, 0.3s Trigger", "url": "https://arvelixvision.com/pr7000-4k-solar-trail-camera.html", "image": "https://sc02.alicdn.com/kf/H6eae2e556d8c48cdb5cde5e57b67d0c5y.jpg_.webp", "brand": {"@type": "Brand", "name": "SINMOS"}, "manufacturer": {"@type": "Organization", "name": "SHENZHEN SINMOS TECHNOLOGY CO., LTD"} },
       { "@type": "Product", "position": 2, "name": "PR6000 4K Solar Trail Camera", "description": "64MP Photo, 4K Video, 5200mAh Battery + Solar Panel, WiFi App Control, IP66 Waterproof, 0.3s Trigger", "url": "https://arvelixvision.com/pr6000-4k-solar-trail-camera.html", "image": "https://sc02.alicdn.com/kf/Hfc5192db6a0743fa961bb552a0658c14H.jpg_.webp", "brand": {"@type": "Brand", "name": "SINMOS"}, "manufacturer": {"@type": "Organization", "name": "SHENZHEN SINMOS TECHNOLOGY CO., LTD"} },
       { "@type": "Product", "position": 3, "name": "PR1600 Trail Camera", "description": "60MP Photo, 4K Video, Wi-Fi, IP65 Waterproof, 0.3s Trigger", "url": "https://arvelixvision.com/pr1600-wifi-4k-trail-camera.html", "image": "https://sc02.alicdn.com/kf/Hd6b3919dc87041189aec6876f75358ceD.jpg_.webp", "brand": {"@type": "Brand", "name": "SINMOS"}, "manufacturer": {"@type": "Organization", "name": "SHENZHEN SINMOS TECHNOLOGY CO., LTD"} },
       { "@type": "Product", "position": 4, "name": "PR8000 Trail Camera", "description": "60MP Image, 8K Video, Wi-Fi, Night Vision 49-66ft", "url": "https://arvelixvision.com/pr8000-8k-wifi-trail-camera.html", "image": "https://sc02.alicdn.com/kf/H2ee6574840214946810d1220b4e82f08x.jpg_.webp", "brand": {"@type": "Brand", "name": "SINMOS"}, "manufacturer": {"@type": "Organization", "name": "SHENZHEN SINMOS TECHNOLOGY CO., LTD"} },
@@ -246,6 +246,9 @@
         </ul>
         <div class="product-card-footer">
           <span class="tag-chip">64MP</span><span class="tag-chip">4K</span><span class="tag-chip">Solar</span><span class="tag-chip">Wi-Fi</span><span class="tag-chip">IP66</span>
+        </div>
+        <div style="margin-top:10px;text-align:right;">
+          <a href="pr7000-4k-solar-trail-camera.html" onclick="event.stopPropagation()" style="font-size:11px;color:var(--green);text-decoration:none;font-weight:600;letter-spacing:0.5px;">Dedicated Page &rarr;</a>
         </div>
       </div>
     </div>
@@ -987,7 +990,10 @@ function openModal(model) {
   document.getElementById('modalSpecLink').setAttribute('data-target', 'spec-' + model.toLowerCase());
   
   const dLink = document.getElementById('modalDedicatedLink');
-  if (model === 'PR6000') {
+  if (model === 'PR7000') {
+    dLink.href = 'pr7000-4k-solar-trail-camera.html';
+    dLink.style.display = 'block';
+  } else if (model === 'PR6000') {
     dLink.href = 'pr6000-4k-solar-trail-camera.html';
     dLink.style.display = 'block';
   } else if (model === 'PR903G') {
