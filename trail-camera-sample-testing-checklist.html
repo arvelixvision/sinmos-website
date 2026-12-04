@@ -98,7 +98,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media(max-width:600px){.geo-copy .pdp-section.alt{padding:22px 18px}.geo-copy .pdp-section h2{font-size:21px}}
 @media(max-width:600px){.geo-table table{min-width:0}.geo-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.geo-table tbody tr{display:block;border:1px solid #333;margin-bottom:16px;padding:12px}.geo-table tbody th,.geo-table td{display:block;width:auto;padding:10px 8px;background:transparent}.geo-table td::before{content:attr(data-label);display:block;color:#a5e65e;font-weight:600;margin-bottom:5px}}
 @media print{nav,footer,.wa-float,.geo-cta{display:none!important}body{background:white!important;color:black!important}main{padding:0!important;max-width:none!important}.pdp-section.alt{background:white!important;padding:0!important}.geo-copy h1,.geo-copy h2,.geo-copy p,.geo-copy td,.geo-copy th,.geo-copy a{color:black!important;background:white!important}.geo-table{overflow:visible}.geo-table table{min-width:0}.pdp-section{margin-bottom:24px!important}}
-</style></head><body>
+</style>
+<!-- GA4 G-LYX1DSX3K6 · injected 2026-12-04 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LYX1DSX3K6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-LYX1DSX3K6');
+(function(){
+  function send(n,p){try{gtag('event',n,p||{});}catch(e){}}
+  function txt(el){try{return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,70);}catch(e){return '';}}
+  document.addEventListener('click',function(ev){
+    var t=ev.target, a=(t&&t.closest)?t.closest('a'):null;
+    if(!a)return;
+    var h=(a.getAttribute('href')||'').toLowerCase();
+    if(/wa\.me|whatsapp/.test(h)) send('whatsapp_click',{link_url:a.href,link_text:txt(a)});
+    else if(h.indexOf('mailto:')===0) send('email_click',{link_url:a.href,link_text:txt(a)});
+    else if(h.indexOf('tel:')===0) send('phone_click',{link_url:a.href,link_text:txt(a)});
+    else if(/\.(pdf|zip|docx?)($|\?)/.test(h)||h.indexOf('catalog')>-1) send('catalog_download',{link_url:a.href,link_text:txt(a)});
+  },true);
+  var fired=false;
+  function visible(el){
+    if(!el)return false;
+    var s=getComputedStyle(el);
+    if(s.display==='none'||s.visibility==='hidden'||s.opacity==='0')return false;
+    var r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0;
+  }
+  function lead(src){
+    if(fired)return;fired=true;
+    send('form_submit',{form_id:'rfqForm',result:'success',trigger:src,page_path:location.pathname});
+  }
+  function poll(i){
+    if(i>15||fired)return;
+    if(visible(document.querySelector('#successMsg'))||visible(document.querySelector('.success-msg'))){lead('success_msg');return;}
+    setTimeout(function(){poll(i+1);},800);
+  }
+  document.addEventListener('submit',function(ev){
+    var f=ev.target;
+    if(f&&(f.id==='rfqForm'||f.tagName==='FORM')){setTimeout(function(){poll(0);},600);}
+  },true);
+})();
+</script>
+</head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N9BZ28BH"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

@@ -181,6 +181,49 @@
       .btn-secondary { margin-left: 0; margin-top: 12px; }
     }
   </style>
+
+<!-- GA4 G-LYX1DSX3K6 · injected 2026-12-04 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LYX1DSX3K6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-LYX1DSX3K6');
+(function(){
+  function send(n,p){try{gtag('event',n,p||{});}catch(e){}}
+  function txt(el){try{return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,70);}catch(e){return '';}}
+  document.addEventListener('click',function(ev){
+    var t=ev.target, a=(t&&t.closest)?t.closest('a'):null;
+    if(!a)return;
+    var h=(a.getAttribute('href')||'').toLowerCase();
+    if(/wa\.me|whatsapp/.test(h)) send('whatsapp_click',{link_url:a.href,link_text:txt(a)});
+    else if(h.indexOf('mailto:')===0) send('email_click',{link_url:a.href,link_text:txt(a)});
+    else if(h.indexOf('tel:')===0) send('phone_click',{link_url:a.href,link_text:txt(a)});
+    else if(/\.(pdf|zip|docx?)($|\?)/.test(h)||h.indexOf('catalog')>-1) send('catalog_download',{link_url:a.href,link_text:txt(a)});
+  },true);
+  var fired=false;
+  function visible(el){
+    if(!el)return false;
+    var s=getComputedStyle(el);
+    if(s.display==='none'||s.visibility==='hidden'||s.opacity==='0')return false;
+    var r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0;
+  }
+  function lead(src){
+    if(fired)return;fired=true;
+    send('form_submit',{form_id:'rfqForm',result:'success',trigger:src,page_path:location.pathname});
+  }
+  function poll(i){
+    if(i>15||fired)return;
+    if(visible(document.querySelector('#successMsg'))||visible(document.querySelector('.success-msg'))){lead('success_msg');return;}
+    setTimeout(function(){poll(i+1);},800);
+  }
+  document.addEventListener('submit',function(ev){
+    var f=ev.target;
+    if(f&&(f.id==='rfqForm'||f.tagName==='FORM')){setTimeout(function(){poll(0);},600);}
+  },true);
+})();
+</script>
 </head>
 <body>
 
