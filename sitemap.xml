@@ -313,4 +313,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://arvelixvision.com/de/4g-wildkameras.html</loc>
+  </url>
+  <url>
+    <loc>https://arvelixvision.com/de/sim-karte-fuer-wildkamera.html</loc>
+  </url>
 </urlset>
