@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" as="image" href="H2G-forest.webp" fetchpriority="high" />
   <title>SINMOS | Trail Camera Manufacturer &amp; 4G Hunting Camera Exporter | Shenzhen Sinmos Technology Co., Ltd.</title>
   <meta name="description" content="Official website of Shenzhen Sinmos Technology Co., Ltd. (SINMOS). Leading 4G hunting camera exporter and turnkey tracking camera ODM/OEM manufacturer in Shenzhen since 2015. 14 models: 4K/8K, 4G LTE, solar &amp; WiFi. Low MOQ 100 pcs." />
   <meta name="keywords" content="SINMOS, Sinmos Technology, Shenzhen Sinmos Technology Co. Ltd., hunting camera 4g exporters, game camera hunting exporters, tracking camera odm, trail camera manufacturer, trail camera factory" />
@@ -108,14 +109,27 @@
     .nav-links a:hover { color: var(--white); }
     .btn-quote { background: var(--green); color: var(--black); padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
     .btn-quote:hover { background: var(--green2); }
-    #home { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 110px 40px 0; background: #0a0a0a url('https://sc02.alicdn.com/kf/H0df31f6dcb6e4da1b9a39de8dacca9f0A.jpg_.webp') center right / cover no-repeat; }
-    #home::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.85) 42%, rgba(10,10,10,0.35) 75%, rgba(10,10,10,0.1) 100%); }
-    .hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: auto auto; width: 100%; display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center; padding: 40px 0; }
+    #home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 64px 0 0; background: var(--black); }
+    .hero-stage { position: relative; overflow: hidden; flex: 1; display: flex; align-items: center; }
+    .hero-film { position: absolute; inset: 0; pointer-events: none; }
+    .hero-film canvas { position: absolute; left: 34%; top: -4%; width: 70%; height: 108%; filter: blur(45px); opacity: .75; }
+    .hero-film::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #0a0a0acc, transparent 30%, transparent 70%, #0a0a0acc); }
+    .hero-film video { position: absolute; display: block; top: 50%; right: 0; transform: translateY(-50%); width: 57%; aspect-ratio: 16/9; z-index: 1; object-fit: cover;
+      mask-image: linear-gradient(90deg,transparent,#000 6%,#000 97%,transparent),linear-gradient(transparent,#000 9%,#000 92%,transparent);
+      mask-composite: intersect; }
+    .hero-film::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #0a0a0a 21%, rgba(10,10,10,.84) 39%, transparent 50%); }
+    .hero-toggle { position: absolute; top: 20px; right: 24px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(10,10,10,.65); color: white; cursor: pointer; }
+    .hero-toggle:hover, .hero-toggle:focus-visible { background: #0a0a0a; outline: 2px solid var(--green); outline-offset: 2px; }
+    .hero-toggle::before { content: ''; display: block; margin: auto; width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid currentColor; border-right: 0; transform: translateX(2px); }
+    .hero-toggle.is-playing::before { width: 12px; height: 14px; border: 0; border-inline: 4px solid currentColor; transform: none; }
+    .hero-inner { position: relative; z-index: 1; width: min(1340px, 100% - 80px); margin: auto; padding: 48px 0; pointer-events: none; }
+    .hero-copy { max-width: clamp(350px, 39vw, 540px); pointer-events: auto; }
+    @media (min-width: 901px) { .hero-stage { min-height: 33vw; } }
     .hero-tag { font-size: 11px; letter-spacing: 2.5px; color: var(--green); text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; font-weight: 700; }
     .hero-tag::before { content: ''; display: block; width: 24px; height: 2px; background: var(--green); }
     .hero-h1 { font-size: clamp(32px, 4.2vw, 52px); font-weight: 900; line-height: 1.12; color: var(--white); text-transform: uppercase; margin-bottom: 20px; letter-spacing: 0.5px; }
     .hero-h1 em { font-style: italic; color: var(--green); font-weight: 900; }
-    .hero-desc { font-size: 14.5px; color: var(--muted); max-width: 480px; margin-bottom: 32px; line-height: 1.75; }
+    .hero-desc { font-size: 14.5px; color: #dedede; max-width: 480px; margin-bottom: 32px; line-height: 1.75; }
     .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn-primary { background: var(--green); color: var(--black); padding: 13px 26px; font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; border-radius: 2px; }
     .btn-primary:hover { background: var(--green2); }
@@ -123,7 +137,7 @@
     .btn-secondary:hover { border-color: var(--green); color: var(--green); background: rgba(20,20,20,0.9); }
     
     /* Sleek Bottom Stats Ribbon (Eliminates the bulky black cards over the camera) */
-    .hero-bottom-ribbon { position: relative; z-index: 1; width: 100vw; margin-left: calc(-50vw + 50%); background: rgba(10,10,10,0.85); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.08); padding: 18px 40px; }
+    .hero-bottom-ribbon { position: relative; z-index: 1; width: 100%; background: rgba(10,10,10,0.85); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.08); padding: 18px 40px; }
     .ribbon-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: center; }
     .ribbon-item { display: flex; align-items: center; gap: 14px; }
     .ribbon-num { font-size: 24px; font-weight: 800; color: var(--green); line-height: 1; letter-spacing: 0.5px; flex-shrink: 0; }
@@ -324,7 +338,7 @@
     .quote-float:hover { background: var(--green2); transform: translateY(-2px); }
     .quote-float svg { width: 16px; height: 16px; fill: var(--black); flex-shrink: 0; }
     @media (max-width: 900px) {
-      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
       .hero-bottom-ribbon { padding: 16px 20px; }
       .ribbon-inner { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .products-grid { grid-template-columns: 1fr 1fr; }
@@ -332,9 +346,17 @@
       .adv-grid { grid-template-columns: 1fr 1fr; }
       nav { padding: 0 20px; }
       .nav-links { display: none; }
-      section, #home { padding: 60px 20px; }
-      #home { background-position: 78% center; }
-      #home::before { background: linear-gradient(180deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.84) 55%, rgba(10,10,10,0.82) 100%); }
+      section { padding: 60px 20px; }
+      .hero-film { height: 56.25vw; }
+      .hero-film canvas, .hero-film::before { display: none; }
+      .hero-film video { width: 100%; height: 100%; mask-image: none; }
+      .hero-film::after { background: linear-gradient(transparent 70%, #0a0a0a 100%); }
+      .hero-inner { width: calc(100% - 40px); margin-top: 0; padding: 54vw 0 40px; }
+      .hero-copy { max-width: 620px; }
+      .hero-toggle { top: 12px; right: 12px; }
+      .hero-tag { font-size: 10px; letter-spacing: 1.4px; margin-bottom: 12px; }
+      .hero-h1 { font-size: clamp(26px, 7.5vw, 42px); }
+      .hero-desc { margin-bottom: 22px; }
     }
     @media (max-width: 500px) {
       .adv-grid { grid-template-columns: 1fr; }
@@ -364,19 +386,86 @@
 
 <main>
 <section id="home">
-  <div class="hero-inner">
-    <div>
-      <div class="hero-tag">SINMOS TECHNOLOGY · 4G HUNTING CAMERA EXPORTER &amp; ODM FACTORY</div>
-      <h1 class="hero-h1">Professional<br><em>Trail Camera</em><br>Manufacturer &amp; ODM Partner</h1>
-      <p class="hero-desc">SHENZHEN SINMOS TECHNOLOGY CO., LTD — Leading 4G hunting camera exporter and turnkey tracking camera ODM manufacturer since 2015. 14 factory-direct models engineered for global outdoor brands and hunting distributors.</p>
-      <div class="hero-btns">
-        <a class="btn-primary" href="products.html">Explore 14 Models &rarr;</a>
-        <a class="btn-secondary" href="#contact">Request OEM Quotation</a>
+  <div class="hero-stage">
+    <div class="hero-film" aria-hidden="true">
+      <canvas width="96" height="54"></canvas>
+      <video id="heroVideo" data-src="SINMOS-H2G-36s-Web.mp4" poster="H2G-forest.webp"
+             autoplay muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    </div>
+    <button class="hero-toggle" type="button" aria-label="Play background video" aria-controls="heroVideo" hidden></button>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-tag">SINMOS TECHNOLOGY · 4G HUNTING CAMERA EXPORTER &amp; ODM FACTORY</div>
+        <h1 class="hero-h1">Professional<br><em>Trail Camera</em><br>Manufacturer &amp; ODM Partner</h1>
+        <p class="hero-desc">SHENZHEN SINMOS TECHNOLOGY CO., LTD — Leading 4G hunting camera exporter and turnkey tracking camera ODM manufacturer since 2015. 14 factory-direct models engineered for global outdoor brands and hunting distributors.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="products.html">Explore 14 Models &rarr;</a>
+          <a class="btn-secondary" href="#contact">Request OEM Quotation</a>
+        </div>
       </div>
     </div>
-    <!-- Clean unobstructed right zone: lets the camouflage camera and forest deer shine through -->
-    <div></div>
   </div>
+
+  <script>
+    (() => {
+      const video = document.getElementById('heroVideo');
+      const button = document.querySelector('.hero-toggle');
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const dataSaver = navigator.connection?.saveData;
+      const desktop = window.matchMedia('(min-width: 901px)');
+      const backdrop = document.querySelector('.hero-film canvas').getContext('2d');
+      let requested = !motion.matches && !dataSaver;
+      let visible = true;
+
+      // Extend the same video behind the copy without cropping its captions or loading it twice.
+      function paintBackdrop() {
+        if (desktop.matches && backdrop && video.readyState >= 2) {
+          backdrop.drawImage(video, 0, 0, 96, 54);
+        }
+      }
+      video.addEventListener('timeupdate', paintBackdrop);
+      desktop.addEventListener?.('change', paintBackdrop);
+      function updateControl() {
+        button.classList.toggle('is-playing', !video.paused);
+        button.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+      }
+      function sync() {
+        if (!requested || !visible || document.hidden) {
+          video.pause();
+          return;
+        }
+        video.muted = true;
+        if (!video.hasAttribute('src')) video.src = video.dataset.src;
+        video.play().catch(updateControl);
+      }
+      video.addEventListener('play', updateControl);
+      video.addEventListener('pause', updateControl);
+      video.addEventListener('error', () => {
+        requested = false;
+        button.hidden = true;
+        video.removeAttribute('src');
+        video.load();
+      });
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        requested = video.paused;
+        sync();
+      });
+      motion.addEventListener?.('change', () => {
+        requested = !motion.matches && !dataSaver;
+        sync();
+      });
+      document.addEventListener('visibilitychange', sync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          sync();
+        }).observe(video);
+      } else {
+        sync();
+      }
+    })();
+  </script>
 
   <!-- Bottom Translucent Performance Stats Ribbon -->
   <div class="hero-bottom-ribbon">
